@@ -1,0 +1,109 @@
+{
+  "schema_version": "2026.12.1",
+  "calibration": {
+    "temperature": 1.25,
+    "energy_threshold": -1.35,
+    "min_top_prob": 0.20,
+    "logit_clip": 500.0,
+    "max_beam_width": 6,
+    "max_beam_depth": 4,
+    "length_penalty": 0.12
+  },
+  "synonym_edges": [
+    {"source": "宝珠砂", "target": "电熔陶粒砂", "weight": 0.96, "edge_type": "material_alias", "min_refractory_c": 1750},
+    {"source": "电熔陶粒砂", "target": "宝珠砂", "weight": 0.94, "edge_type": "material_alias", "min_refractory_c": 1750},
+    {"source": "宝珠", "target": "宝珠砂", "weight": 0.95, "edge_type": "dialect_alias", "min_refractory_c": 1750},
+    {"source": "球形陶粒砂", "target": "宝珠砂", "weight": 0.92, "edge_type": "material_alias", "min_refractory_c": 1750},
+    {"source": "宝珠覆膜砂", "target": "宝珠砂", "weight": 0.97, "edge_type": "compound_alias", "min_refractory_c": 1750},
+    {"source": "铬铁矿砂", "target": "铬矿砂", "weight": 0.95, "edge_type": "material_alias", "min_refractory_c": 1820},
+    {"source": "铬矿砂", "target": "铬铁矿砂", "weight": 0.95, "edge_type": "material_alias", "min_refractory_c": 1820},
+    {"source": "铬矿", "target": "铬铁矿砂", "weight": 0.93, "edge_type": "dialect_alias", "min_refractory_c": 1820},
+    {"source": "锆英砂", "target": "锆砂", "weight": 0.94, "edge_type": "material_alias", "min_refractory_c": 2050},
+    {"source": "锆砂", "target": "锆英砂", "weight": 0.95, "edge_type": "material_alias", "min_refractory_c": 2050},
+    {"source": "刚玉砂", "target": "电熔刚玉砂", "weight": 0.93, "edge_type": "material_alias", "min_refractory_c": 1950},
+    {"source": "石英砂", "target": "硅砂", "weight": 0.90, "edge_type": "material_alias", "min_refractory_c": 1460},
+    {"source": "硅砂", "target": "石英砂", "weight": 0.90, "edge_type": "material_alias", "min_refractory_c": 1460},
+    {"source": "普通石英砂", "target": "石英覆膜砂", "weight": 0.92, "edge_type": "compound_alias", "min_refractory_c": 1460},
+    {"source": "擦洗石英砂", "target": "石英覆膜砂", "weight": 0.88, "edge_type": "material_alias", "min_refractory_c": 1480},
+    {"source": "高锰钢", "target": "ZGMn13", "weight": 0.98, "edge_type": "alloy_alias", "min_refractory_c": 1540},
+    {"source": "ZGMn13", "target": "耐高温宝珠砂", "weight": 0.91, "edge_type": "steel_grade_expand", "min_refractory_c": 1750},
+    {"source": "耐高温宝珠砂", "target": "宝珠砂", "weight": 0.95, "edge_type": "canonical_lift", "min_refractory_c": 1750},
+    {"source": "铸钢", "target": "ZG270-500", "weight": 0.94, "edge_type": "alloy_alias", "min_refractory_c": 1530},
+    {"source": "防粘砂", "target": "铬铁矿砂", "weight": 0.87, "edge_type": "process_intent", "min_refractory_c": 1820},
+    {"source": "防粘砂", "target": "宝珠砂", "weight": 0.86, "edge_type": "process_intent", "min_refractory_c": 1750},
+    {"source": "防脉纹", "target": "低膨胀宝珠砂", "weight": 0.91, "edge_type": "thermal_intent", "min_refractory_c": 1750},
+    {"source": "低膨胀宝珠砂", "target": "宝珠砂", "weight": 0.94, "edge_type": "canonical_lift", "min_refractory_c": 1750},
+    {"source": "低氮酚醛", "target": "低氮酚醛树脂砂", "weight": 0.96, "edge_type": "binder_alias", "min_refractory_c": 1480},
+    {"source": "低氮树脂", "target": "低氮酚醛", "weight": 0.93, "edge_type": "binder_alias", "min_refractory_c": 1480},
+    {"source": "低氮酚醛树脂砂", "target": "低氮低发气覆膜砂", "weight": 0.89, "edge_type": "binder_expand", "min_refractory_c": 1520},
+    {"source": "高氨树脂", "target": "高强高氨酚醛砂", "weight": 0.91, "edge_type": "binder_alias", "min_refractory_c": 1460},
+    {"source": "灰铁", "target": "HT250", "weight": 0.95, "edge_type": "alloy_alias", "min_refractory_c": 1350},
+    {"source": "球铁", "target": "QT500-7", "weight": 0.95, "edge_type": "alloy_alias", "min_refractory_c": 1380},
+    {"source": "再生砂", "target": "热法再生覆膜砂", "weight": 0.90, "edge_type": "material_alias", "min_refractory_c": 1490}
+  ],
+  "canary_edge_overrides": {
+    "防粘砂->宝珠砂": 0.94,
+    "ZGMn13->耐高温宝珠砂": 0.96,
+    "低氮酚醛->低氮酚醛树脂砂": 0.98
+  },
+  "policy_rules": [
+    {
+      "rule_id": "POL-COST-01",
+      "tier": "COST_FALLBACK",
+      "sub_priority": 10,
+      "title": "经济型石英覆膜砂成本回退",
+      "alloy_patterns": ["灰铁", "HT250", "HT200", "铝合金", "ZL104"],
+      "max_temp_c": 1430,
+      "target_bases": ["quartz_sand", "reclaimed_sand"],
+      "action": "BOOST",
+      "score_delta": 0.65,
+      "reason_code": "COST_EFFICIENT_LOW_TEMP"
+    },
+    {
+      "rule_id": "POL-THERM-01",
+      "tier": "THERMAL_EXPANSION",
+      "sub_priority": 20,
+      "title": "薄壁复杂水套防脉纹低膨胀优选",
+      "alloy_patterns": ["球铁", "QT500-7", "QT450-10", "HT250", "薄壁", "防脉纹", "防粘砂"],
+      "min_temp_c": 1360,
+      "target_bases": ["ceramsite_sand", "chromite_sand", "zircon_sand"],
+      "action": "BOOST",
+      "score_delta": 0.85,
+      "reason_code": "LOW_THERMAL_EXPANSION_ANTI_VEINING"
+    },
+    {
+      "rule_id": "POL-ALLOY-01",
+      "tier": "ALLOY_GRADE",
+      "sub_priority": 30,
+      "title": "球墨铸铁与铸钢件低氮防气孔树脂匹配",
+      "alloy_patterns": ["球铁", "QT500-7", "铸钢", "ZG270-500", "高锰钢", "ZGMn13"],
+      "required_resin_traits": ["low_nitrogen"],
+      "action": "PENALIZE_MISSING_TRAIT",
+      "score_delta": -1.25,
+      "reason_code": "HIGH_NITROGEN_PINHOLE_RISK"
+    },
+    {
+      "rule_id": "POL-SAFE-01",
+      "tier": "SAFETY_OVERRIDE",
+      "sub_priority": 100,
+      "title": "高锰钢及高碳钢高温浇注严禁普通石英覆膜砂错代",
+      "alloy_patterns": ["高锰钢", "ZGMn13", "Mn13", "铸钢", "ZG270-500", "ZG310-570"],
+      "temp_gt_c": 1520,
+      "blocked_bases": ["quartz_sand", "reclaimed_sand"],
+      "blocked_max_refractory_c": 1620,
+      "action": "BLOCK",
+      "score_delta": -100.0,
+      "reason_code": "HIGH_TEMP_SILICA_SAND_FUSION_BLOCKED"
+    },
+    {
+      "rule_id": "POL-SAFE-02",
+      "tier": "SAFETY_OVERRIDE",
+      "sub_priority": 90,
+      "title": "耐火度安全裕度硬拦截",
+      "safety_margin_c": 80,
+      "action": "BLOCK_UNDER_REFRACTORY",
+      "score_delta": -100.0,
+      "reason_code": "REFRACTORY_SAFETY_MARGIN_VIOLATION"
+    }
+  ]
+}

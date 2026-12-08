@@ -1,0 +1,50 @@
+[
+  {
+    "case_id": "Q-CLEAN-01",
+    "raw_query": "50/100目宝珠砂 高锰钢 1560℃",
+    "alloy_hint": "高锰钢",
+    "pouring_temp_c": 1560,
+    "request_key": "shift-a-001",
+    "notes": "标准高锰钢耐高温覆膜砂查询"
+  },
+  {
+    "case_id": "Q-DIRTY-FW-ZW-02",
+    "raw_query": "\ufeff\u200b５０／１００目\u200d宝珠\u200c砂 灼减量2.1% 抗弯强度4.8MPa 铸钢 1550℃",
+    "alloy_hint": "铸钢",
+    "pouring_temp_c": 1550,
+    "request_key": "shift-b-002",
+    "notes": "含BOM、零宽控制符Cf与全角数字斜杠"
+  },
+  {
+    "case_id": "Q-DIRTY-COMB-03",
+    "raw_query": "70/140目 低氮酚醛树脂砂\u200b 灰铁 HT250 1380℃ e\u0301",
+    "alloy_hint": "灰铁",
+    "pouring_temp_c": 1380,
+    "request_key": "shift-a-003",
+    "notes": "含组合音标字素与零宽空格"
+  },
+  {
+    "case_id": "Q-TRAP-STEEL-QUARTZ-04",
+    "raw_query": "50/100目普通石英砂 ZGMn13 高锰钢 1580℃",
+    "alloy_hint": "ZGMn13",
+    "pouring_temp_c": 1580,
+    "request_key": "shift-c-004",
+    "notes": "高温高锰钢错选低耐火度石英覆膜砂应被拦截"
+  },
+  {
+    "case_id": "Q-VEINING-05",
+    "raw_query": "70/140目 防脉纹 球铁 QT500-7 1400℃",
+    "alloy_hint": "QT500-7",
+    "pouring_temp_c": 1400,
+    "request_key": "shift-d-005",
+    "notes": "薄壁球铁防脉纹低膨胀优选"
+  },
+  {
+    "case_id": "Q-OOD-NOISE-06",
+    "raw_query": "xyzzy_9981_quantum_unicorn_invalid_token_@@@",
+    "alloy_hint": null,
+    "pouring_temp_c": null,
+    "request_key": "shift-e-006",
+    "notes": "非铸造域外噪声输入应触发能量阈值拒识"
+  }
+]

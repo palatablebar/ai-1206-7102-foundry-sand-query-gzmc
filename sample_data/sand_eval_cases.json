@@ -1,0 +1,32 @@
+[
+  {
+    "case_id": "EVAL-01",
+    "query": "50/100目宝珠砂 高锰钢 1560℃",
+    "predictions": ["FS-CER-50100-LN", "FS-CHR-4070-HT", "FS-ZIR-70140-HP"],
+    "relevant_ids": ["FS-CER-50100-LN", "FS-CHR-4070-HT"]
+  },
+  {
+    "case_id": "EVAL-02",
+    "query": "70/140目低氮酚醛树脂砂 灰铁 1380℃",
+    "predictions": ["FS-QTZ-70140-LN", "FS-QTZ-50100-STD", "FS-CER-70140-LN"],
+    "relevant_ids": ["FS-QTZ-70140-LN"]
+  },
+  {
+    "case_id": "EVAL-03-ALL-NEG",
+    "query": "40/70目铬铁矿砂 1600℃",
+    "predictions": ["FS-QTZ-50100-STD", "FS-REC-4070-ECO"],
+    "relevant_ids": ["FS-CHR-4070-HT"]
+  },
+  {
+    "case_id": "EVAL-04-EMPTY-REL",
+    "query": "未标注基准样本查询",
+    "predictions": ["FS-CER-50100-LN"],
+    "relevant_ids": []
+  },
+  {
+    "case_id": "EVAL-05-EMPTY-PRED",
+    "query": "域外拒识无召回样本",
+    "predictions": [],
+    "relevant_ids": ["FS-ZIR-70140-HP"]
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "edition_tag": "v2026.12.02-canary",
+    "description": "增强高锰钢防粘砂词典与低氮酚醛权重",
+    "synonym_patches": [
+      {"source": "耐磨衬板砂", "target": "铬铁矿砂", "weight": 0.94, "edge_type": "alloy_intent", "min_refractory_c": 1820},
+      {"source": "水套防脉纹砂", "target": "宝珠砂", "weight": 0.96, "edge_type": "thermal_intent", "min_refractory_c": 1750}
+    ],
+    "canary_edge_overrides": {
+      "防粘砂->宝珠砂": 0.95,
+      "ZGMn13->耐高温宝珠砂": 0.97
+    },
+    "canary_ratio": 25
+  },
+  {
+    "edition_tag": "v2026.12.03-stale-conflict",
+    "expected_version": 1,
+    "description": "故意携带过期版本号用于验证乐观锁拒绝",
+    "synonym_patches": [
+      {"source": "陈旧词条", "target": "石英砂", "weight": 0.50, "edge_type": "material_alias", "min_refractory_c": 1460}
+    ]
+  }
+]
